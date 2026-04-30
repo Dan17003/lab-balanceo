@@ -1,0 +1,32 @@
+services:
+  web1:
+    build: ./app
+    ports:
+      - "8081:3000"
+    environment:
+      - SERVER_NAME=WEB 1
+
+  web2:
+    build: ./app
+    ports:
+      - "8082:3000"
+    environment:
+      - SERVER_NAME=WEB 2
+
+  web3:
+    build: ./app
+    ports:
+      - "8083:3000"
+    environment:
+      - SERVER_NAME=WEB 3
+
+  nginx:
+    build: ./nginx
+    ports:
+      - "8080:80"
+    volumes:
+      - ./frontend:/usr/share/nginx/html
+    depends_on:
+      - web1
+      - web2
+      - web3
